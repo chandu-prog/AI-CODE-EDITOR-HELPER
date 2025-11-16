@@ -1,0 +1,130 @@
+Skool of Code – Online AI-Powered Code Editor
+
+Overview
+
+Skool of Code is a modern, full-stack, web-based IDE (Integrated Development Environment) that enables users to write, run, and manage code in multiple languages directly from the browser. It features a professional, VS Code-inspired interface, real-time terminal, advanced file management, and powerful AI assistance for code explanation, generation, and chat.
+
+Features Implemented
+
+1. Multi-Language Support
+- Supports Python, JavaScript, Java, and C++.
+- Automatically detects language on file upload based on file extension.
+
+2. Monaco Editor Integration
+- Advanced code editing with syntax highlighting, minimap, split view, find/replace, and code formatting.
+- Inline AI code generation: Type #ai (Python) or //ai (other languages) in the editor and press Enter to generate code using AI.
+
+3. File Management
+- Multi-file tabs with drag-and-drop reordering.
+- Rename, delete, upload, and download files.
+- New file creation via a modal dialog.
+
+4. Real-Time Terminal
+- Output panel powered by xterm.js.
+- Displays program output, errors, and execution time.
+- Supports copying and downloading output.
+
+5. AI Assistance
+- AI Tutor: Explains code, errors, and suggests improvements using Google Gemini API.
+- AI Write: Generates or refactors code from user prompts.
+- AI Chat: Chat interface for discussing code, rendered with markdown and code blocks.
+- Inline AI: Instantly generate code in the editor by typing special comments.
+
+6. Theme & Layout
+- Light and dark mode toggle.
+- Font size controls.
+- Responsive, desktop-grade layout with resizable panels and collapsible sidebar.
+- Modern, VS Code-like UI/UX.
+
+7. Command Palette
+- Quick actions (run, clear, theme, etc.) accessible via Ctrl+P.
+
+8. Auto-save & Recovery
+- Code is auto-saved to localStorage and restored on reload.
+
+9. Keyboard Shortcuts
+- Run code, open palette, format, split editor, close tab, and more.
+
+10. Status Bar
+- Displays file name, language, and current status.
+
+11. Security
+- Sandboxed code execution.
+- CORS and API key protection.
+
+How to Use the Code Editor
+
+Getting Started
+1. Open the Editor: Visit the deployed frontend URL (Netlify).
+2. Create or Upload Files: Use the file tabs bar to add, rename, delete, upload, or download files.
+3. Write Code: Select your language and start coding in the Monaco editor.
+4. Run Code: Click the "Run" button or press Ctrl+Enter to execute your code. Output appears in the terminal panel.
+5. Provide Input: Enter any required stdin input in the input box below the editor.
+6. View Output: See the results, copy, or download the output.
+7. Use AI Features:
+   - AI Tutor: Click the AI Tutor tab in the sidebar to get code explanations and suggestions.
+   - AI Write: Enter a prompt to generate or refactor code.
+   - AI Chat: Chat with the AI for help or code discussion.
+   - Inline AI: Type #ai or //ai in the editor and press Enter for instant code generation.
+8. Customize Layout: Toggle dark/light mode, adjust font size, and resize panels as needed.
+9. Command Palette: Press Ctrl+P for quick actions.
+
+File Management
+- Tabs: Switch between files using the tab bar.
+- Drag-and-Drop: Reorder files by dragging tabs.
+- Rename/Delete: Right-click or use the tab menu.
+- Upload/Download: Use the upload/download buttons in the tab bar.
+
+AI Assistance
+- Sidebar: Use the sidebar to access AI Tutor, AI Write, and AI Chat.
+- Inline AI: Trigger code generation directly in the editor with special comments.
+
+Auto-Save & Recovery
+- Your code is automatically saved in your browser. If you reload or close the tab, your work will be restored.
+
+How the Code Works
+
+Frontend (React + Vite)
+- Built with React 19 and Vite for fast, modern development.
+- Uses Mantine UI for accessible, beautiful components.
+- Monaco Editor provides a powerful code editing experience.
+- xterm.js powers the real-time terminal output.
+- All backend API calls are routed through a single variable for easy configuration.
+- State is managed with React hooks, and the layout is responsive and resizable.
+
+Backend (Node.js + Express)
+- Provides /run endpoint for compiling and running code in a sandboxed environment.
+- Provides /tutor endpoint for AI-powered code explanation and generation using Google Gemini API.
+- Handles Python, JavaScript, Java, and C++ code execution.
+- Implements robust error handling and cleans up temporary files after execution.
+- Stores recent runs in memory for quick access.
+
+Deployment Details
+
+Frontend
+- Deployed on Netlify for fast, global static hosting.
+- To deploy: Push your frontend code to a Git repository and connect it to Netlify. Set the build command to npm run build and the publish directory to dist.
+
+Backend
+- Deployed on Render (https://ai-online-compiler.onrender.com).
+- Note: Only Python and JavaScript code execution is supported on Render due to system limitations (Java and C++ require system compilers not available on Render).
+- To deploy: Push your backend code to a Git repository and connect it to Render as a web service. Set environment variables in the Render dashboard.
+
+Environment Variables
+- Store your Google Gemini API key and other secrets in .env files (never commit secrets to your repository).
+
+Security Notes
+- Code execution is sandboxed but not fully isolated. Do not expose the backend to untrusted users without further hardening.
+- API keys are never exposed to the frontend.
+
+Contribution
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push to your branch.
+5. Create a Pull Request.
+
+License
+MIT License
+
+For more help, see the in-app help modal or contact the developer.
